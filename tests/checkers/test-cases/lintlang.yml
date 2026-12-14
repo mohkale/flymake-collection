@@ -1,0 +1,19 @@
+---
+checker: flymake-collection-lintlang
+tests:
+  - name: conflicting-output-formats
+    file: |
+      # Instructions
+
+      Reply only in JSON.
+      Reply only in Markdown.
+    lints:
+      - point: [1, 0]
+        level: warning
+        message: H6 System prompt references multiple output formats (JSON, Markdown) — model may produce hybrid output. (lintlang)
+  - name: repaired-output-format
+    file: |
+      # Instructions
+
+      Reply only in JSON.
+    lints: []

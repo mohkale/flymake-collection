@@ -123,6 +123,19 @@ have a flymake backend available.
      You can also interactively enable or disable a diagnostic-function from
      ~flymake-collection-config~ using the ~flymake-collection-change-checker~ command.
 
+*** LintLang for agent instructions
+    Install [[https://github.com/hermes-labs-ai/lintlang/releases/tag/v0.10.0][LintLang 0.10.0 or later]] and make ~lintlang~ available in Emacs's ~exec-path~.
+    With the automatic setup above, Flymake can report findings in local
+    ~AGENTS.md~, ~CLAUDE.md~, ~GEMINI.md~, and ~SKILL.md~ Markdown buffers as
+    you edit. It checks the current buffer without saving it.
+
+    Open one of those files and enable ~M-x flymake-mode~ if needed.
+    For a first check, add both “Reply only in JSON.” and “Reply only in
+    Markdown.” under an Instructions heading in ~AGENTS.md~. Run
+    ~M-x flymake-show-buffer-diagnostics~ to see H6. Remove one instruction
+    and let Flymake check the buffer again. If the checker is missing,
+    evaluate ~(executable-find "lintlang")~ in Emacs to verify its path.
+
 * Contributing
   Please do! There are more checkers out there than I have the time to explore, if
   you'd like to add support for a new checker or contribute improvements to an
