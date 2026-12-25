@@ -79,6 +79,7 @@
     (markdown-mode
      flymake-collection-markdownlint
      flymake-collection-proselint
+     (flymake-collection-rumdl :disabled t)
      (flymake-collection-vale :disabled t))
     (lua-mode
      flymake-collection-luacheck

@@ -1,0 +1,23 @@
+---
+checker: flymake-collection-rumdl
+tests:
+  - name: no-lints
+    file: |
+      # Heading
+
+      A clean markdown document.
+    lints: []
+  - name: heading-and-trailing-space
+    file: |
+      # Heading
+
+      ### Skipped level
+
+      Trailing space   
+    lints:
+      - point: [3, 0]
+        level: error
+        message: "MD001 Expected heading level 2, but found heading level 3 (rumdl)"
+      - point: [5, 14]
+        level: warning
+        message: "MD009 3 trailing spaces found (rumdl)"
